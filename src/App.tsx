@@ -1,7 +1,11 @@
 import toast, { Toaster } from 'react-hot-toast';
 import TodoForm from './components/TodoForm';
+import TodoFilter from './components/TodoFilter';
+import { useState } from 'react';
 
 export default function App() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [completedFilter, setCompletedFilter] = useState<boolean | null>(null);
   return (
     // Wrapper ngoài cùng: Nền sáng, full màn hình, padding linh hoạt
     <div className="min-h-screen bg-slate-50 text-gray-900 py-10 px-4 sm:px-6 lg:px-8 font-sans">
@@ -39,8 +43,13 @@ export default function App() {
         {/* 3. Khối Danh sách và Filter (Tạm thời là khung rỗng) */}
         <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
           
-          <div className="h-12 bg-gray-50 rounded border border-gray-200 mb-6 flex items-center justify-center text-gray-400">
-            [ Component TodoFilter sẽ nằm ở đây ]
+          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
+           <TodoFilter
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            completedFilter={completedFilter}
+            onFilterChange={setCompletedFilter}
+          />
           </div>
 
           <div className="space-y-3">
