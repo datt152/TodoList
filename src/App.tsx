@@ -1,4 +1,5 @@
-import { Toaster } from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast';
+import TodoForm from './components/TodoForm';
 
 export default function App() {
   return (
@@ -16,12 +17,24 @@ export default function App() {
         </header>
 
         {/* 2. Khối Form (Tạm thời là khung rỗng) */}
-        <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
-          <h2 className="text-lg font-semibold text-gray-400 border-b border-dashed pb-2 mb-4">Khu vực Form Thêm/Sửa</h2>
-          <div className="h-24 bg-gray-50 rounded border border-gray-200 flex items-center justify-center text-gray-400">
-            [ Component TodoForm sẽ nằm ở đây ]
-          </div>
-        </div>
+        <TodoForm 
+          onSubmit={async (data) => { 
+            // Hiển thị loading toast
+            const toastId = toast.loading('Đang lưu công việc...');
+            
+            try {
+              // Giả lập API
+              await new Promise(r => setTimeout(r, 1000)); 
+              
+              // Cập nhật toast thành công
+              toast.success('Đã thêm công việc thành công!', { id: toastId });
+            } catch (err) {
+              // Cập nhật toast báo lỗi
+              toast.error('Có lỗi xảy ra!', { id: toastId });
+            }
+          }} 
+          isLoading={false} 
+        />
 
         {/* 3. Khối Danh sách và Filter (Tạm thời là khung rỗng) */}
         <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
