@@ -2,10 +2,30 @@ import toast, { Toaster } from 'react-hot-toast';
 import TodoForm from './components/TodoForm';
 import TodoFilter from './components/TodoFilter';
 import { useState } from 'react';
+import type { TodoResponse } from './types/todo';
+import TodoItem from './components/TodoItem';
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [completedFilter, setCompletedFilter] = useState<boolean | null>(null);
+  const mockTodos: TodoResponse[] = [
+    {
+      id: 1,
+      title: 'Tích hợp API Backend',
+      description: 'Sử dụng axios để gọi các endpoint API từ Spring Boot. Xử lý lỗi cẩn thận.',
+      completed: false,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    },
+    {
+      id: 2,
+      title: 'Thiết kế giao diện Light Theme',
+      description: null, // Test trường hợp không có mô tả
+      completed: true,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    }
+  ];
   return (
     // Wrapper ngoài cùng: Nền sáng, full màn hình, padding linh hoạt
     <div className="min-h-screen bg-slate-50 text-gray-900 py-10 px-4 sm:px-6 lg:px-8 font-sans">
@@ -17,10 +37,9 @@ export default function App() {
         {/* 1. Phần Header */}
         <header className="text-center">
           <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Quản lý Công việc</h1>
-          <p className="mt-2 text-sm text-gray-500">Bài test Intern Developer</p>
         </header>
 
-        {/* 2. Khối Form (Tạm thời là khung rỗng) */}
+        {/* 2. Khối Form */}
         <TodoForm 
           onSubmit={async (data) => { 
             // Hiển thị loading toast
@@ -40,10 +59,10 @@ export default function App() {
           isLoading={false} 
         />
 
-        {/* 3. Khối Danh sách và Filter (Tạm thời là khung rỗng) */}
+        {/* 3. Khối Danh sách và Filter */}
         <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
           
-          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100 mb-5">
            <TodoFilter
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
@@ -51,14 +70,17 @@ export default function App() {
             onFilterChange={setCompletedFilter}
           />
           </div>
-
+          {/* Render danh sách TodoItem */}
           <div className="space-y-3">
-            <div className="h-20 bg-gray-50 rounded border border-gray-200 flex items-center justify-center text-gray-400">
-              [ Component TodoItem 1 ]
-            </div>
-            <div className="h-20 bg-gray-50 rounded border border-gray-200 flex items-center justify-center text-gray-400">
-              [ Component TodoItem 2 ]
-            </div>
+            {mockTodos.map(todo => (
+              <TodoItem
+                key={todo.id}
+                todo={todo}
+                onToggle={(id) => toast(`Bấm đổi trạng thái ID: ${id}`)}
+                onDelete={(id) => toast.error(`Bấm xóa ID: ${id}`)}
+                onEdit={(todo) => toast.success(`Bấm sửa: ${todo.title}`)}
+              />
+            ))}
           </div>
           
         </div>
