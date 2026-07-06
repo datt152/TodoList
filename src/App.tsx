@@ -11,7 +11,6 @@ export default function App() {
   const [todos, setTodos] = useState<TodoResponse[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitLoading, setSubmitLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [completedFilter, setCompletedFilter] = useState<boolean | null>(null);
@@ -21,12 +20,10 @@ export default function App() {
   const fetchTodos = useCallback(async () => {
     try {
       setLoading(true);
-      setError(null);
       const res = await todoApi.getAll({ search: searchQuery, completed: completedFilter ?? undefined });
       const data = (res.data as any).content || res.data;
       setTodos(data);
     } catch {
-      setError('Không thể tải danh sách công việc.');
     } finally {
       setLoading(false);
     }
